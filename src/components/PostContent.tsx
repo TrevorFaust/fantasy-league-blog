@@ -55,13 +55,17 @@ function EditableParagraph({
   const { filter } = useSafeMode();
   const router = useRouter();
   const initial = slice.text.trim();
-  const [editing, setEditing] = useState(canEdit && !initial);
+  const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(initial);
   const [draft, setDraft] = useState(initial);
   const [saving, setSaving] = useState(false);
   const [removed, setRemoved] = useState(false);
   const [error, setError] = useState("");
   const blank = !draft.trim();
+
+  useEffect(() => {
+    if (canEdit && !slice.text.trim()) setEditing(true);
+  }, [slice.text]);
 
   useEffect(() => {
     if (editing) return;
